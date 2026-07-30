@@ -1,6 +1,10 @@
-# Shoe Cart Application (React Native)
+<p align="center">
+  <img src="./assets/logo.png" width="140" height="140" alt="SoleStride Logo" style="border-radius: 28px;" />
+</p>
 
-A professional, role-based e-commerce React Native application built with **Expo SDK 57**, **TypeScript**, **Redux Toolkit**, and **React Navigation**. 
+<h1 align="center">SoleStride</h1>
+
+<p align="center">A professional, role-based e-commerce React Native application built with <strong>Expo SDK 57</strong>, <strong>TypeScript</strong>, <strong>Redux Toolkit</strong>, and <strong>React Navigation</strong>.</p>
 
 ---
 
