@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { CartItem } from '../../utils/types';
+import { logout, deleteAccount } from './AuthSlice';
 
 interface CartState {
   items: CartItem[];
@@ -57,6 +58,14 @@ const cartSlice = createSlice({
     clearCart: (state) => {
       state.items = [];
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(logout, (state) => {
+      state.items = [];
+    });
+    builder.addCase(deleteAccount, (state) => {
+      state.items = [];
+    });
   },
 });
 

@@ -25,6 +25,7 @@ export const Orders: React.FC = () => {
   const { colors, isDarkMode } = useTheme();
   const insets = useSafeAreaInsets();
   const orders = useAppSelector(state => state.orders.items);
+  const userEmail = useAppSelector(state => state.auth.userEmail);
   const [selectedFilter, setSelectedFilter] = useState<StatusFilter>('All Orders');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchActive, setIsSearchActive] = useState(false);
@@ -38,10 +39,13 @@ export const Orders: React.FC = () => {
 
   const selectedOrder = orders.find(o => o.id === selectedOrderId);
 
+  const currentUserPrefix = userEmail ? userEmail.split('@')[0] : '';
+
   const filteredOrders = orders.filter(order => {
+    const matchesUser = currentUserPrefix ? order.userName === currentUserPrefix : true;
     const matchesFilter = selectedFilter === 'All Orders' || order.status === selectedFilter;
     const matchesSearch = order.id.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
+    return matchesUser && matchesFilter && matchesSearch;
   });
 
   const getStatusColor = (status: Order['status']) => {

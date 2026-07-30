@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Order } from '../../utils/types';
+import { deleteAccount } from './AuthSlice';
 
 interface OrdersState {
   items: Order[];
@@ -31,6 +32,15 @@ const ordersSlice = createSlice({
         order.shippingAddress = action.payload.address;
       }
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(deleteAccount, (state, action) => {
+      const email = action.payload.email;
+      if (email) {
+        const userName = email.split('@')[0];
+        state.items = state.items.filter(order => order.userName !== userName);
+      }
+    });
   },
 });
 
