@@ -17,7 +17,7 @@ import cartReducer from './slices/CartSlice';
 import ordersReducer from './slices/OrdersSlice';
 
 const shoesPersistConfig = {
-  key: 'shoes_v3', // Bump this when changing default items in constants.ts without logging out
+  key: 'shoes_v4', // Bump this when changing default items in constants.ts without logging out
   storage: AsyncStorage,
 };
 
@@ -29,7 +29,7 @@ const rootReducer = combineReducers({
 });
 
 const persistConfig = {
-  key: 'root_v7',
+  key: 'root_v8',
   storage: AsyncStorage,
   whitelist: ['auth', 'cart', 'orders'], // Persist auth, cart, orders globally; shoes is persisted independently
 };
