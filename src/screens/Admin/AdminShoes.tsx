@@ -96,9 +96,9 @@ export const AdminShoes: React.FC<Props> = ({ navigation }) => {
               <TouchableOpacity
                 activeOpacity={0.7}
                 style={styles.headerIconBtn}
-                onPress={() => navigation.navigate('AdminProfileTab')}
+                onPress={() => navigation.navigate('AdminDashboardTab')}
               >
-                <Feather name="menu" size={22} color="#FFFFFF" />
+                <Feather name="arrow-left" size={24} color="#FFFFFF" />
               </TouchableOpacity>
               <Text style={styles.headerTitle}>Shoes List</Text>
             </View>

@@ -343,7 +343,7 @@ export const ShoeDetails: React.FC<Props> = ({ route, navigation }) => {
           <View style={styles.descriptionSection}>
             <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Description</Text>
             <Text style={[styles.descriptionText, { color: colors.textSecondary }]}>
-              The {shoe.brand} {shoe.model} delivers all-day comfort and athletic styling with its lightweight cushioning support, soft materials, and durable design. Engineered to provide premium foot responsiveness for everyday streetwear, casual running, and training routines.
+              {shoe.description || `The ${shoe.brand} ${shoe.model} delivers all-day comfort and athletic styling with its lightweight cushioning support, soft materials, and durable design. Engineered to provide premium foot responsiveness for everyday streetwear, casual running, and training routines.`}
             </Text>
           </View>
         </View>

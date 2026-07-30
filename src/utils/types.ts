@@ -6,6 +6,7 @@ export interface Shoe {
   sizes: number[];
   imageUri: string | null;
   stock: number;
+  description?: string;
 }
 
 export interface CartItem {

@@ -280,7 +280,7 @@ export const AdminProfile: React.FC = () => {
 
           <View style={styles.bannerTopRow}>
             <TouchableOpacity onPress={() => navigation.goBack()} style={styles.bannerBackBtn}>
-              <Feather name="chevron-left" size={24} color="#FFFFFF" />
+              <Feather name="arrow-left" size={24} color="#FFFFFF" />
             </TouchableOpacity>
             <Text style={styles.bannerTitle}>Profile</Text>
             <TouchableOpacity onPress={() => setIsAdminEditVisible(true)} style={styles.bannerEditIcon}>

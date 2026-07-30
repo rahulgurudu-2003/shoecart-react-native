@@ -14,12 +14,14 @@ import { Feather } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AdminStackParamList } from '../../navigators/Types';
 import { getShoeImageSource } from '../../utils/constants';
+import { useToast } from '../../components/Common/Toast';
 
 type Props = NativeStackScreenProps<AdminStackParamList, 'AdminShoeDetails'>;
 
 export const AdminShoeDetails: React.FC<Props> = ({ route, navigation }) => {
   const dispatch = useAppDispatch();
   const insets = useSafeAreaInsets();
+  const { showToast } = useToast();
   const { shoeId } = route.params;
   const shoe = useAppSelector(state =>
     state.shoes.items.find(item => item.id === shoeId)
@@ -49,7 +51,11 @@ export const AdminShoeDetails: React.FC<Props> = ({ route, navigation }) => {
           style: 'destructive',
           onPress: () => {
             dispatch(deleteShoe(shoe.id));
-            Alert.alert('Deleted', 'Shoe has been removed');
+            showToast({
+              title: 'Item Removed',
+              message: 'Shoe has been removed from inventory.',
+              type: 'info',
+            });
             navigation.goBack();
           },
         },
@@ -132,6 +138,14 @@ export const AdminShoeDetails: React.FC<Props> = ({ route, navigation }) => {
           <View style={styles.detailSection}>
             <Text style={styles.detailLabel}>Stock</Text>
             <Text style={styles.detailValue}>{shoe.stock}</Text>
+          </View>
+          <View style={styles.divider} />
+
+          <View style={styles.detailSection}>
+            <Text style={styles.detailLabel}>Description</Text>
+            <Text style={styles.detailValue}>
+              {shoe.description || `The ${shoe.brand} ${shoe.model} delivers all-day comfort and athletic styling with its lightweight cushioning support, soft materials, and durable design.`}
+            </Text>
           </View>
         </View>
 

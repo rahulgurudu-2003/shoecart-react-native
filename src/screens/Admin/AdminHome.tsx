@@ -15,9 +15,8 @@ import { spacing } from '../../theme/spacing';
 import { formatCurrency } from '../../utils/formatters';
 import { CompositeScreenProps } from '@react-navigation/native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AdminTabParamList, AdminStackParamList } from '../../navigators/Types';
-import { resetInventory } from '../../redux/slices/ShoesSlice';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Feather } from '@expo/vector-icons';
 
 
@@ -36,8 +35,8 @@ export const AdminHome: React.FC<Props> = ({ navigation }) => {
 
   const totalUniqueShoes = shoes.length;
   const totalOrders = orders.length;
-  const totalUsers = Object.keys(registeredUsers).length || 18;
-  const totalRevenue = orders.reduce((acc, order) => acc + order.total, 0) || 124500;
+  const totalUsers = Object.keys(registeredUsers).length;
+  const totalRevenue = orders.reduce((acc, order) => acc + order.total, 0);
 
   const handleLogoutPress = () => {
     Alert.alert(
@@ -76,10 +75,6 @@ export const AdminHome: React.FC<Props> = ({ navigation }) => {
     );
   };
 
-  const handleRefresh = () => {
-    dispatch(resetInventory());
-    Alert.alert('Database Reset', 'Shoe inventory reset to default local JPG assets!');
-  };
 
   return (
     <View style={styles.container}>

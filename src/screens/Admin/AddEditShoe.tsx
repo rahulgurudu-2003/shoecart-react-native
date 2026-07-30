@@ -38,10 +38,10 @@ export const AddEditShoe: React.FC<Props> = ({ route, navigation }) => {
   const [model, setModel] = useState('');
   const [price, setPrice] = useState('');
   const [stock, setStock] = useState('0');
+  const [description, setDescription] = useState('');
   const [selectedSizes, setSelectedSizes] = useState<number[]>([]);
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [errors, setErrors] = useState<ShoeFormErrors>({});
-
 
   useEffect(() => {
     if (isEditMode && existingShoe) {
@@ -51,6 +51,7 @@ export const AddEditShoe: React.FC<Props> = ({ route, navigation }) => {
       setStock(existingShoe.stock.toString());
       setSelectedSizes(existingShoe.sizes);
       setImageUri(existingShoe.imageUri);
+      setDescription(existingShoe.description || '');
     }
   }, [isEditMode, existingShoe]);
 
@@ -91,6 +92,7 @@ export const AddEditShoe: React.FC<Props> = ({ route, navigation }) => {
       const hasChanges =
         brand.trim() !== existingShoe.brand ||
         model.trim() !== existingShoe.model ||
+        description.trim() !== (existingShoe.description || '') ||
         parseFloat(price) !== existingShoe.price ||
         (parseInt(stock, 10) || 0) !== existingShoe.stock ||
         JSON.stringify(selectedSizes.slice().sort()) !== JSON.stringify(existingShoe.sizes.slice().sort()) ||
@@ -128,6 +130,7 @@ export const AddEditShoe: React.FC<Props> = ({ route, navigation }) => {
       stock: parseInt(stock, 10) || 0,
       sizes: selectedSizes,
       imageUri,
+      description: description.trim(),
     };
 
     if (isEditMode && existingShoe) {
@@ -196,132 +199,142 @@ export const AddEditShoe: React.FC<Props> = ({ route, navigation }) => {
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
 
 
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={handlePickImage}
-        style={styles.imagePickerCard}
-      >
-        {imageUri ? (
-          <Image source={getShoeImageSource(imageUri)} style={styles.shoeImageLarge} contentFit="contain" transition={200} />
-        ) : (
-          <View style={styles.imagePickerInner}>
-            <Feather name="camera" size={28} color="#475569" style={styles.cameraIcon} />
-            <Text style={styles.placeholderText}>Tap to add image</Text>
-          </View>
-        )}
-      </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={handlePickImage}
+          style={styles.imagePickerCard}
+        >
+          {imageUri ? (
+            <Image source={getShoeImageSource(imageUri)} style={styles.shoeImageLarge} contentFit="contain" transition={200} />
+          ) : (
+            <View style={styles.imagePickerInner}>
+              <Feather name="camera" size={28} color="#475569" style={styles.cameraIcon} />
+              <Text style={styles.placeholderText}>Tap to add image</Text>
+            </View>
+          )}
+        </TouchableOpacity>
 
 
-      <Text style={styles.fieldLabel}>Brand</Text>
-      <TextInput
-        style={[styles.textInput, errors.brand && styles.inputError]}
-        placeholder="Enter brand"
-        placeholderTextColor="#94A3B8"
-        value={brand}
-        onChangeText={text => {
-          setBrand(text);
-          setErrors(prev => ({ ...prev, brand: undefined }));
-        }}
-      />
-      {errors.brand ? <Text style={styles.fieldErrorText}>{errors.brand}</Text> : null}
+        <Text style={styles.fieldLabel}>Brand</Text>
+        <TextInput
+          style={[styles.textInput, errors.brand && styles.inputError]}
+          placeholder="Enter brand"
+          placeholderTextColor="#94A3B8"
+          value={brand}
+          onChangeText={text => {
+            setBrand(text);
+            setErrors(prev => ({ ...prev, brand: undefined }));
+          }}
+        />
+        {errors.brand ? <Text style={styles.fieldErrorText}>{errors.brand}</Text> : null}
 
-      <Text style={styles.fieldLabel}>Model Name</Text>
-      <TextInput
-        style={[styles.textInput, errors.model && styles.inputError]}
-        placeholder="Enter model name"
-        placeholderTextColor="#94A3B8"
-        value={model}
-        onChangeText={text => {
-          setModel(text);
-          setErrors(prev => ({ ...prev, model: undefined }));
-        }}
-      />
-      {errors.model ? <Text style={styles.fieldErrorText}>{errors.model}</Text> : null}
+        <Text style={styles.fieldLabel}>Model Name</Text>
+        <TextInput
+          style={[styles.textInput, errors.model && styles.inputError]}
+          placeholder="Enter model name"
+          placeholderTextColor="#94A3B8"
+          value={model}
+          onChangeText={text => {
+            setModel(text);
+            setErrors(prev => ({ ...prev, model: undefined }));
+          }}
+        />
+        {errors.model ? <Text style={styles.fieldErrorText}>{errors.model}</Text> : null}
 
-      <Text style={styles.fieldLabel}>Price</Text>
-      <TextInput
-        style={[styles.textInput, errors.price && styles.inputError]}
-        placeholder="Enter price (₹)"
-        placeholderTextColor="#94A3B8"
-        value={price}
-        onChangeText={text => {
-          setPrice(text);
-          setErrors(prev => ({ ...prev, price: undefined }));
-        }}
-        keyboardType="numeric"
-      />
-      {errors.price ? <Text style={styles.fieldErrorText}>{errors.price}</Text> : null}
+        <Text style={styles.fieldLabel}>Description</Text>
+        <TextInput
+          style={[styles.textInput, styles.textArea]}
+          placeholder="Enter shoe description"
+          placeholderTextColor="#94A3B8"
+          value={description}
+          onChangeText={setDescription}
+          multiline
+          numberOfLines={3}
+        />
 
-      <Text style={styles.fieldLabel}>Stock</Text>
-      <TextInput
-        style={[styles.textInput, errors.stock && styles.inputError]}
-        placeholder="Enter stock quantity"
-        placeholderTextColor="#94A3B8"
-        value={stock}
-        onChangeText={text => {
-          setStock(text);
-          setErrors(prev => ({ ...prev, stock: undefined }));
-        }}
-        keyboardType="numeric"
-      />
-      {errors.stock ? <Text style={styles.fieldErrorText}>{errors.stock}</Text> : null}
+        <Text style={styles.fieldLabel}>Price</Text>
+        <TextInput
+          style={[styles.textInput, errors.price && styles.inputError]}
+          placeholder="Enter price (₹)"
+          placeholderTextColor="#94A3B8"
+          value={price}
+          onChangeText={text => {
+            setPrice(text);
+            setErrors(prev => ({ ...prev, price: undefined }));
+          }}
+          keyboardType="numeric"
+        />
+        {errors.price ? <Text style={styles.fieldErrorText}>{errors.price}</Text> : null}
 
+        <Text style={styles.fieldLabel}>Stock</Text>
+        <TextInput
+          style={[styles.textInput, errors.stock && styles.inputError]}
+          placeholder="Enter stock quantity"
+          placeholderTextColor="#94A3B8"
+          value={stock}
+          onChangeText={text => {
+            setStock(text);
+            setErrors(prev => ({ ...prev, stock: undefined }));
+          }}
+          keyboardType="numeric"
+        />
+        {errors.stock ? <Text style={styles.fieldErrorText}>{errors.stock}</Text> : null}
 
-      <Text style={styles.fieldLabel}>Available Sizes</Text>
-      <View style={styles.sizesContainer}>
-        {[6, 7, 8, 9, 10, 11, 12].map(size => {
-          const isSelected = selectedSizes.includes(size);
-          return (
-            <TouchableOpacity
-              key={size}
-              activeOpacity={0.85}
-              onPress={() => toggleSize(size)}
-              style={[
-                styles.sizePill,
-                isSelected && styles.sizePillActive,
-              ]}
-            >
-              <Text
+        <Text style={styles.fieldLabel}>Available Sizes</Text>
+        <View style={styles.sizesContainer}>
+          {[6, 7, 8, 9, 10, 11, 12].map(size => {
+            const isSelected = selectedSizes.includes(size);
+            return (
+              <TouchableOpacity
+                key={size}
+                activeOpacity={0.85}
+                onPress={() => toggleSize(size)}
                 style={[
-                  styles.sizeText,
-                  isSelected && styles.sizeTextActive,
+                  styles.sizePill,
+                  isSelected && styles.sizePillActive,
                 ]}
               >
-                {size}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-      {errors.sizes ? <Text style={styles.fieldErrorText}>{errors.sizes}</Text> : null}
+                <Text
+                  style={[
+                    styles.sizeText,
+                    isSelected && styles.sizeTextActive,
+                  ]}
+                >
+                  {size}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+        {errors.sizes ? <Text style={styles.fieldErrorText}>{errors.sizes}</Text> : null}
 
 
-      <View style={styles.actionsContainer}>
-        {isEditMode ? (
-          <View style={styles.editRow}>
+        <View style={styles.actionsContainer}>
+          {isEditMode ? (
+            <View style={styles.editRow}>
+              <Button
+                title="Delete Shoe"
+                onPress={handleDelete}
+                variant="danger"
+                style={styles.deleteBtn}
+              />
+              <Button
+                title="Update Shoe"
+                onPress={handleSave}
+                variant="primary"
+                style={styles.updateBtn}
+              />
+            </View>
+          ) : (
             <Button
-              title="Delete Shoe"
-              onPress={handleDelete}
-              variant="danger"
-              style={styles.deleteBtn}
-            />
-            <Button
-              title="Update Shoe"
+              title="Save Shoe"
               onPress={handleSave}
               variant="primary"
-              style={styles.updateBtn}
+              style={styles.saveBtn}
             />
-          </View>
-        ) : (
-          <Button
-            title="Save Shoe"
-            onPress={handleSave}
-            variant="primary"
-            style={styles.saveBtn}
-          />
-        )}
-      </View>
-    </ScrollView>
+          )}
+        </View>
+      </ScrollView>
 
     </View>
   );
@@ -423,6 +436,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     fontSize: 14,
     color: '#0F172A',
+  },
+  textArea: {
+    height: 120,
+    textAlignVertical: 'top',
+    paddingVertical: spacing.sm,
   },
   inputError: {
     borderColor: '#EF4444',
