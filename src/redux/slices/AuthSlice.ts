@@ -39,7 +39,9 @@ const authSlice = createSlice({
     },
     registerUser: (state, action: PayloadAction<RegisteredUser>) => {
       const emailKey = action.payload.email.trim().toLowerCase();
+      const existingUser = state.registeredUsers[emailKey] || {};
       state.registeredUsers[emailKey] = {
+        ...existingUser,
         ...action.payload,
         email: action.payload.email.trim(),
       };

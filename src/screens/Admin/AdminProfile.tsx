@@ -257,6 +257,7 @@ export const AdminProfile: React.FC = () => {
         password: currentUser?.password || '123456',
         role: currentUser?.role || 'ADMIN',
         fullName: adminName.trim(),
+        avatarUri: currentUser?.avatarUri,
       })
     );
 
