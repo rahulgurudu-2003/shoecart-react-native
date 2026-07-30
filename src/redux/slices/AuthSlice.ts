@@ -76,6 +76,12 @@ const authSlice = createSlice({
       state.userEmail = null;
       state.isAuthenticated = false;
     },
+    clearAllUsers: (state) => {
+      state.registeredUsers = {};
+      state.role = null;
+      state.userEmail = null;
+      state.isAuthenticated = false;
+    },
   },
 });
 
@@ -88,6 +94,7 @@ export const {
   setDarkMode,
   setNotificationsEnabled,
   logout,
+  clearAllUsers,
 } = authSlice.actions;
 
 export default authSlice.reducer;

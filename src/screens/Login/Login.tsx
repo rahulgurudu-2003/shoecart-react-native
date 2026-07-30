@@ -68,9 +68,7 @@ export const Login: React.FC = () => {
     const existingUser = registeredUsers[emailKey];
 
     if (existingUser) {
-
       if (existingUser.password === password) {
-
         dispatch(
           login({
             email: existingUser.email,
@@ -81,7 +79,6 @@ export const Login: React.FC = () => {
         setError('Incorrect password. Please try again or tap "Forgot Password?" to reset.');
       }
     } else {
-
       setStep('role');
     }
   };

@@ -29,7 +29,7 @@ const rootReducer = combineReducers({
 });
 
 const persistConfig = {
-  key: 'root_v9',
+  key: 'root_v10',
   storage: AsyncStorage,
   whitelist: ['auth', 'cart', 'orders'], // Persist auth, cart, orders globally; shoes is persisted independently
 };
